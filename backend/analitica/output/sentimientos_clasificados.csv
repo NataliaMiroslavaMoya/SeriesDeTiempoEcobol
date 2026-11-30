@@ -1,0 +1,7 @@
+fecha,modulo,comentario,id,positivo,negativo,puntaje,clasificacion
+2026-01-05,conservacion,es importante proteger nuestros bosques,1,2,0,2,positivo
+2026-01-12,ecobol,la información es clara y útil,2,2,0,2,positivo
+2026-02-03,conservacion,me preocupa la pérdida de árboles,3,0,2,-2,negativo
+2026-02-18,ecobol,no encontré la respuesta que buscaba,4,0,0,0,neutral
+2026-03-02,conservacion,excelente iniciativa para cuidar la naturaleza,5,2,0,2,positivo
+2026-03-14,ecobol,la respuesta fue confusa,6,0,1,-1,negativo
