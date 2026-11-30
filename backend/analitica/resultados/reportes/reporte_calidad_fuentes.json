@@ -1,0 +1,27 @@
+{
+    "tipo_analisis": "Comparacion y disponibilidad por fuente",
+    "periodo_inicio": "2024-01",
+    "periodo_final": "2026-07",
+    "meses_totales": 31,
+    "advertencia": "La ausencia de registros no demuestra que no hayan ocurrido alertas. Los meses sin registros se consideran informacion no disponible.",
+    "fuentes": [
+        {
+            "fuente": "FAN",
+            "total_alertas": 6393,
+            "meses_con_registros": 14,
+            "meses_sin_registros_en_archivo": 17,
+            "total_meses_analizados": 31,
+            "primer_mes_con_registros": "2024-12",
+            "ultimo_mes_con_registros": "2026-07"
+        },
+        {
+            "fuente": "GLAD",
+            "total_alertas": 3538,
+            "meses_con_registros": 19,
+            "meses_sin_registros_en_archivo": 12,
+            "total_meses_analizados": 31,
+            "primer_mes_con_registros": "2024-01",
+            "ultimo_mes_con_registros": "2026-07"
+        }
+    ]
+}

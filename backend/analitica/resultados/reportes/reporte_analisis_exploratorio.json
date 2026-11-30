@@ -1,0 +1,38 @@
+{
+    "tipo_analisis": "Analisis exploratorio",
+    "total_meses": 24,
+    "total_alertas": 9931,
+    "cobertura_temporal": {
+        "fecha_inicio": "2024-01",
+        "fecha_final": "2026-07",
+        "meses_esperados": 31,
+        "meses_registrados": 24,
+        "meses_faltantes": [
+            "2024-03",
+            "2024-04",
+            "2024-05",
+            "2024-06",
+            "2024-07",
+            "2024-08",
+            "2024-09"
+        ],
+        "cantidad_meses_faltantes": 7,
+        "periodos_duplicados": 0
+    },
+    "estadisticas_descriptivas": {
+        "cantidad_alertas": {
+            "media": 413.7916666666667,
+            "mediana": 260.0,
+            "minimo": 1.0,
+            "maximo": 2187.0,
+            "desviacion_estandar": 498.1708262247492
+        },
+        "superficie_alertas_ha": {
+            "media": 7038.647916666666,
+            "mediana": 4779.665,
+            "minimo": 1.26,
+            "maximo": 28778.69,
+            "desviacion_estandar": 7783.4168918083005
+        }
+    }
+}

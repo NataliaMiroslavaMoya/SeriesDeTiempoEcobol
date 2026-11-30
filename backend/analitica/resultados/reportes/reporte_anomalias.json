@@ -1,0 +1,13 @@
+{
+    "modulo": "deteccion_anomalias",
+    "fecha_inicial": "2024-01",
+    "fecha_final": "2026-07",
+    "meses_observados": 24,
+    "meses_sin_observacion": 7,
+    "meses_detectados_por_zscore": 1,
+    "meses_detectados_por_isolation_forest": 3,
+    "meses_detectados_por_lof": 3,
+    "meses_con_coincidencia": 2,
+    "criterio_combinado": "Se considera anomalia cuando coinciden al menos dos metodos.",
+    "observacion": "Los meses sin observacion no se consideran meses con cero alertas."
+}

@@ -1,0 +1,79 @@
+{
+    "proyecto": "EcoBol",
+    "fecha_ejecucion": "2026-11-29T14:40:31",
+    "procesos": [
+        {
+            "archivo": "preparar_datos.py",
+            "estado": "correcto",
+            "codigo_salida": 0
+        },
+        {
+            "archivo": "analisis_exploratorio.py",
+            "estado": "correcto",
+            "codigo_salida": 0
+        },
+        {
+            "archivo": "analisis_temporal.py",
+            "estado": "correcto",
+            "codigo_salida": 0
+        },
+        {
+            "archivo": "analisis_por_fuente.py",
+            "estado": "correcto",
+            "codigo_salida": 0
+        },
+        {
+            "archivo": "diagnostico_cobertura.py",
+            "estado": "correcto",
+            "codigo_salida": 0
+        },
+        {
+            "archivo": "diagnostico_series.py",
+            "estado": "correcto",
+            "codigo_salida": 0
+        },
+        {
+            "archivo": "optimizar_mapa.py",
+            "estado": "correcto",
+            "codigo_salida": 0
+        }
+    ],
+    "archivos_csv": [
+        {
+            "archivo": "serie_mensual_bolivia.csv",
+            "disponible": true
+        },
+        {
+            "archivo": "serie_mensual_por_fuente.csv",
+            "disponible": true
+        },
+        {
+            "archivo": "conteos_observados_por_fuente.csv",
+            "disponible": true
+        },
+        {
+            "archivo": "disponibilidad_por_fuente.csv",
+            "disponible": true
+        },
+        {
+            "archivo": "series_mensuales_areas.csv",
+            "disponible": true
+        },
+        {
+            "archivo": "series_mensuales_departamento.csv",
+            "disponible": true
+        }
+    ],
+    "resultados_json": {
+        "series.json": false,
+        "predicciones.json": false,
+        "sentimientos.json": false,
+        "anomalias.json": false
+    },
+    "resumen": {
+        "procesos_correctos": 7,
+        "procesos_con_error": 0,
+        "csv_disponibles": 6,
+        "json_disponibles": 0
+    }
+}

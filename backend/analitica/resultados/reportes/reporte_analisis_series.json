@@ -1,0 +1,28 @@
+{
+  "modulo": "Analisis de series de tiempo",
+  "fecha_generacion": "2026-11-29 15:16:46",
+  "periodo_inicial": "2024-01",
+  "periodo_final": "2026-07",
+  "meses_calendario": 31,
+  "meses_observados_alertas": 24,
+  "meses_observados_superficie": 24,
+  "meses_imputados_alertas": 7,
+  "meses_imputados_superficie": 7,
+  "modelo_alertas": "ARIMA(0,1,0)",
+  "modelo_superficie": "ARIMA(0,1,0)",
+  "evaluacion_alertas": {
+    "RMSE": 820.31,
+    "MAE": 796.09,
+    "MAPE": 292.12
+  },
+  "evaluacion_superficie": {
+    "RMSE": 10171.03,
+    "MAE": 9620.14,
+    "MAPE": 486.35
+  },
+  "horizonte_prediccion_meses": 6,
+  "fecha_ultimo_dato": "2026-07",
+  "pronostico_desde": "2026-08",
+  "pronostico_hasta": "2027-01",
+  "observacion": "Los meses faltantes se interpolaron unicamente para ajustar los modelos. Los datos historicos originales se conservaron como valores nulos."
+}

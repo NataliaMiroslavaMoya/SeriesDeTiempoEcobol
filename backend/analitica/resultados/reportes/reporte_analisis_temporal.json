@@ -1,0 +1,77 @@
+{
+    "FAN": {
+        "fuente": "FAN",
+        "total_registros_observados": 6393,
+        "total_meses_analizados": 31,
+        "meses_con_datos": 14,
+        "meses_sin_registros_en_archivo": 17,
+        "meses_con_valor_cero_observado": 0,
+        "media_mensual": 456.64285714285717,
+        "mediana_mensual": 199.0,
+        "desviacion_estandar": 601.3007192287857,
+        "valor_minimo": 13.0,
+        "valor_maximo": 2186.0,
+        "mes_valor_minimo": "2025-09",
+        "mes_valor_maximo": "2025-12",
+        "coeficiente_variacion_porcentual": 131.67855575165024,
+        "cambio_absoluto_medio_meses_consecutivos": 391.75,
+        "cambio_porcentual_medio_meses_consecutivos": 442.9159092742162,
+        "pendiente_lineal_registros_por_mes": -1.2587987355110455,
+        "r2_tendencia_lineal": 0.00011425993643454646,
+        "interpretacion_tendencia": "Tendencia lineal descriptiva decreciente.",
+        "primer_mes_observado": "2024-12",
+        "ultimo_mes_observado": "2026-07",
+        "intervalos_sin_registros": [
+            {
+                "desde": "2024-12",
+                "hasta": "2025-07",
+                "meses_sin_registros": 6
+            }
+        ]
+    },
+    "GLAD": {
+        "fuente": "GLAD",
+        "total_registros_observados": 3538,
+        "total_meses_analizados": 31,
+        "meses_con_datos": 19,
+        "meses_sin_registros_en_archivo": 12,
+        "meses_con_valor_cero_observado": 0,
+        "media_mensual": 186.21052631578948,
+        "mediana_mensual": 119.0,
+        "desviacion_estandar": 216.232020176725,
+        "valor_minimo": 1.0,
+        "valor_maximo": 607.0,
+        "mes_valor_minimo": "2024-01",
+        "mes_valor_maximo": "2026-07",
+        "coeficiente_variacion_porcentual": 116.12233983487211,
+        "cambio_absoluto_medio_meses_consecutivos": 139.28571428571428,
+        "cambio_porcentual_medio_meses_consecutivos": 3242.572882161814,
+        "pendiente_lineal_registros_por_mes": 8.860720734866922,
+        "r2_tendencia_lineal": 0.1250746006467961,
+        "interpretacion_tendencia": "Tendencia lineal descriptiva creciente.",
+        "primer_mes_observado": "2024-01",
+        "ultimo_mes_observado": "2026-07",
+        "intervalos_sin_registros": [
+            {
+                "desde": "2024-02",
+                "hasta": "2024-10",
+                "meses_sin_registros": 7
+            },
+            {
+                "desde": "2025-07",
+                "hasta": "2025-09",
+                "meses_sin_registros": 1
+            },
+            {
+                "desde": "2025-10",
+                "hasta": "2025-12",
+                "meses_sin_registros": 1
+            },
+            {
+                "desde": "2025-12",
+                "hasta": "2026-04",
+                "meses_sin_registros": 3
+            }
+        ]
+    }
+}

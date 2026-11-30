@@ -1,0 +1,56 @@
+{
+    "FAN": {
+        "total_registros": 6393,
+        "total_meses_analizados": 31,
+        "meses_con_registros_positivos": 14,
+        "meses_sin_registros_en_archivo": 17,
+        "meses_con_cero_observado": 0,
+        "mayor_secuencia_consecutiva": 13,
+        "primer_mes_con_registros": "2024-12",
+        "ultimo_mes_con_registros": "2026-07",
+        "intervalos_entre_registros": [
+            {
+                "desde": "2024-12",
+                "hasta": "2025-07",
+                "meses_entre_registros": 7,
+                "meses_sin_registros": 6
+            }
+        ]
+    },
+    "GLAD": {
+        "total_registros": 3538,
+        "total_meses_analizados": 31,
+        "meses_con_registros_positivos": 19,
+        "meses_sin_registros_en_archivo": 12,
+        "meses_con_cero_observado": 0,
+        "mayor_secuencia_consecutiva": 10,
+        "primer_mes_con_registros": "2024-01",
+        "ultimo_mes_con_registros": "2026-07",
+        "intervalos_entre_registros": [
+            {
+                "desde": "2024-02",
+                "hasta": "2024-10",
+                "meses_entre_registros": 8,
+                "meses_sin_registros": 7
+            },
+            {
+                "desde": "2025-07",
+                "hasta": "2025-09",
+                "meses_entre_registros": 2,
+                "meses_sin_registros": 1
+            },
+            {
+                "desde": "2025-10",
+                "hasta": "2025-12",
+                "meses_entre_registros": 2,
+                "meses_sin_registros": 1
+            },
+            {
+                "desde": "2025-12",
+                "hasta": "2026-04",
+                "meses_entre_registros": 4,
+                "meses_sin_registros": 3
+            }
+        ]
+    }
+}

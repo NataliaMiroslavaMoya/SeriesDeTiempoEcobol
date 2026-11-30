@@ -1,0 +1,24 @@
+{
+    "total_registros": 9931,
+    "fecha_inicial": "2024-01-08",
+    "fecha_final": "2026-07-31",
+    "departamentos": [
+        "Beni",
+        "Chuquisaca",
+        "Cochabamba",
+        "La Paz",
+        "Pando",
+        "Potosí",
+        "Santa Cruz",
+        "Tarija"
+    ],
+    "cantidad_departamentos": 8,
+    "fuentes": {
+        "{FAN}": 6393,
+        "{GLAD}": 3538
+    },
+    "registros_sin_area_protegida": 8396,
+    "registros_sin_superficie": 0,
+    "meses_con_registros": 24,
+    "total_superficie_alertas_ha": 168927.55
+}
