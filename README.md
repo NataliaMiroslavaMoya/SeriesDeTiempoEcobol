@@ -4,9 +4,10 @@
 <p align="center">
   <strong>Conociendo, analizando y protegiendo la riqueza natural de Bolivia.</strong>
 </p>
-###Link del Dashboard 
-### https://seriesdetiempoecobol.onrender.com/analitica/mapa
----
+ <a>Link Del Dashboard :  
+ </a>
+
+https://seriesdetiempoecobol.onrender.com/analitica/mapa
 
 ## 🌎 Descripción del proyecto
 
