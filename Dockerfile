@@ -25,4 +25,4 @@ RUN pip install --no-cache-dir -r requirements.txt \
 EXPOSE 10000
 
 # Iniciar Flask mediante Gunicorn
-CMD ["sh", "-c", "gunicorn --chdir backend --bind 0.0.0.0:${PORT:-10000} app:app"]
+gunicorn --chdir /app/backend --bind 0.0.0.0:10000 app:app
