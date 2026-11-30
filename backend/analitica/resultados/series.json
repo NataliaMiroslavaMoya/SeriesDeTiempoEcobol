@@ -1,0 +1,213 @@
+{
+  "modulo": "series_tiempo",
+  "unidad_temporal": "mensual",
+  "pais": "Bolivia",
+  "historico": {
+    "periodos": ["2024-01", "2024-02", "2024-03", "2024-04", "2024-05", "2024-06", "2024-07", "2024-08", "2024-09", "2024-10", "2024-11", "2024-12", "2025-01", "2025-02", "2025-03", "2025-04", "2025-05", "2025-06", "2025-07", "2025-08", "2025-09", "2025-10", "2025-11", "2025-12", "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07"],
+    "cantidad_alertas": [
+      1,
+      1,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      3,
+      5,
+      68,
+      451,
+      495,
+      92,
+      159,
+      274,
+      246,
+      888,
+      54,
+      16,
+      713,
+      1110,
+      2187,
+      878,
+      330,
+      224,
+      293,
+      172,
+      520,
+      751
+    ],
+    "superficie_alertas_ha": [
+      10.95,
+      1.26,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      17.9,
+      13.81,
+      677.52,
+      14813.7,
+      6148.48,
+      10004.73,
+      3530.3,
+      6366.68,
+      11966.29,
+      15054.1,
+      2713.89,
+      1974.35,
+      6027.51,
+      8712.97,
+      28778.69,
+      9448.58,
+      3531.82,
+      1895.52,
+      1146.02,
+      1061.55,
+      9493.94,
+      25536.99
+    ]
+  },
+  "estadisticas": {
+    "alertas": {
+      "cantidad": 24,
+      "promedio": 413.79,
+      "mediana": 260,
+      "minimo": 1,
+      "maximo": 2187,
+      "desviacion": 498.17
+    },
+    "superficie_ha": {
+      "cantidad": 24,
+      "promedio": 7038.65,
+      "mediana": 4779.66,
+      "minimo": 1.26,
+      "maximo": 28778.69,
+      "desviacion": 7783.42
+    }
+  },
+  "modelos": {
+    "alertas": {
+      "nombre": "ARIMA(0,1,0)",
+      "evaluacion": {
+        "RMSE": 820.31,
+        "MAE": 796.09,
+        "MAPE": 292.12
+      }
+    },
+    "superficie_ha": {
+      "nombre": "ARIMA(0,1,0)",
+      "evaluacion": {
+        "RMSE": 10171.03,
+        "MAE": 9620.14,
+        "MAPE": 486.35
+      }
+    }
+  },
+  "predicciones": {
+    "horizonte_meses": 6,
+    "alertas": [
+      {
+        "periodo": "2026-08",
+        "valor_estimado": 751,
+        "limite_inferior_80": 204.03,
+        "limite_superior_80": 1297.97,
+        "limite_inferior_95": 0,
+        "limite_superior_95": 1587.52
+      },
+      {
+        "periodo": "2026-09",
+        "valor_estimado": 751,
+        "limite_inferior_80": 0,
+        "limite_superior_80": 1524.54,
+        "limite_inferior_95": 0,
+        "limite_superior_95": 1934.02
+      },
+      {
+        "periodo": "2026-10",
+        "valor_estimado": 751,
+        "limite_inferior_80": 0,
+        "limite_superior_80": 1698.39,
+        "limite_inferior_95": 0,
+        "limite_superior_95": 2199.9
+      },
+      {
+        "periodo": "2026-11",
+        "valor_estimado": 751,
+        "limite_inferior_80": 0,
+        "limite_superior_80": 1844.95,
+        "limite_inferior_95": 0,
+        "limite_superior_95": 2424.05
+      },
+      {
+        "periodo": "2026-12",
+        "valor_estimado": 751,
+        "limite_inferior_80": 0,
+        "limite_superior_80": 1974.07,
+        "limite_inferior_95": 0,
+        "limite_superior_95": 2621.53
+      },
+      {
+        "periodo": "2027-01",
+        "valor_estimado": 751,
+        "limite_inferior_80": 0,
+        "limite_superior_80": 2090.81,
+        "limite_inferior_95": 0,
+        "limite_superior_95": 2800.06
+      }
+    ],
+    "superficie_ha": [
+      {
+        "periodo": "2026-08",
+        "valor_estimado": 25536.99,
+        "limite_inferior_80": 15888.19,
+        "limite_superior_80": 35185.79,
+        "limite_inferior_95": 10780.42,
+        "limite_superior_95": 40293.56
+      },
+      {
+        "periodo": "2026-09",
+        "valor_estimado": 25536.99,
+        "limite_inferior_80": 11891.52,
+        "limite_superior_80": 39182.46,
+        "limite_inferior_95": 4668.05,
+        "limite_superior_95": 46405.93
+      },
+      {
+        "periodo": "2026-10",
+        "valor_estimado": 25536.99,
+        "limite_inferior_80": 8824.77,
+        "limite_superior_80": 42249.21,
+        "limite_inferior_95": 0,
+        "limite_superior_95": 51096.12
+      },
+      {
+        "periodo": "2026-11",
+        "valor_estimado": 25536.99,
+        "limite_inferior_80": 6239.39,
+        "limite_superior_80": 44834.59,
+        "limite_inferior_95": 0,
+        "limite_superior_95": 55050.13
+      },
+      {
+        "periodo": "2026-12",
+        "valor_estimado": 25536.99,
+        "limite_inferior_80": 3961.61,
+        "limite_superior_80": 47112.37,
+        "limite_inferior_95": 0,
+        "limite_superior_95": 58533.68
+      },
+      {
+        "periodo": "2027-01",
+        "valor_estimado": 25536.99,
+        "limite_inferior_80": 1902.35,
+        "limite_superior_80": 49171.63,
+        "limite_inferior_95": 0,
+        "limite_superior_95": 61683.05
+      }
+    ]
+  }
+}
