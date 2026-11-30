@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EcoBol | Mapa ambiental de Bolivia</title>
+
+    <link rel="stylesheet" href="/eco-base.css">
+    <link rel="stylesheet" href="/eco-assets/css/paginas.css">
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body class="eco-page">
+
+<div class="eco-layout">
+
+    <aside class="eco-sidebar">
+        <a class="eco-brand" href="/analitica">
+            <span class="eco-brand-icon">🌿</span>
+            <span>
+                <strong>EcoBol</strong>
+                <small>Inteligencia ambiental</small>
+            </span>
+        </a>
+
+        <div class="eco-nav-label">MENÚ PRINCIPAL</div>
+
+        <nav class="eco-nav">
+            <a href="/analitica"><span>▦</span> Resumen general</a>
+            <a href="/analitica/series"><span>⌁</span> Series temporales</a>
+            <a href="/analitica/predicciones"><span>◷</span> Predicciones</a>
+            <a href="/analitica/anomalias"><span>⌕</span> Detección de anomalías</a>
+            <a href="/analitica/sentimientos"><span>◉</span> Análisis de sentimientos</a>
+            <a href="/analitica/mapa" class="active"><span>⌖</span> Mapa ambiental</a>
+            <a href="/analitica/bitacora"><span>▤</span> Bitácora</a>
+        </nav>
+
+        <div class="eco-sidebar-bottom">
+            <div class="eco-sidebar-info">
+                <span>🌎</span>
+                <strong>Monitoreo ambiental</strong>
+                <small>Bolivia · Áreas protegidas</small>
+            </div>
+
+            <a href="/chatbot" class="eco-chat-link">
+                ✦ Abrir asistente EcoBol
+            </a>
+        </div>
+    </aside>
+
+    <main class="eco-main">
+
+        <header class="topbar">
+            <div>
+                <div class="crumb">EcoBol / <b>Mapa ambiental</b></div>
+                <h1>Mapa ambiental de Bolivia</h1>
+                <p class="subtitle">
+                    Exploración geográfica y temporal de alertas ambientales
+                </p>
+            </div>
+
+            <div class="status">
+                <span class="dot" id="status-dot"></span>
+                <span id="estado">Conectando...</span>
+            </div>
+        </header>
+
+        <section class="map-hero">
+            <div class="map-hero-content">
+                <span class="kicker">INTELIGENCIA GEOESPACIAL</span>
+                <h2>El territorio también cuenta una historia</h2>
+                <p>
+                    Explora la distribución de alertas ambientales en Bolivia,
+                    compara áreas protegidas y observa cómo evolucionan los
+                    registros a través del tiempo.
+                </p>
+                <div class="map-hero-tags">
+                    <span>🌿 Monitoreo ambiental</span>
+                    <span>📍 Análisis geográfico</span>
+                    <span>📈 Series temporales</span>
+                </div>
+            </div>
+            <div class="map-hero-icon">🌎</div>
+        </section>
+
+        <section class="map-intro">
+            <h3>¿Qué es el mapa ambiental?</h3>
+            <p>
+                Es una herramienta de visualización geográfica que representa
+                los registros de alertas ambientales sobre el territorio
+                boliviano. Cada elemento proviene de información espacial
+                procesada y almacenada en formato GeoJSON.
+            </p>
+            <p>
+                Su utilidad consiste en identificar dónde se encuentran los
+                registros, qué áreas presentan mayor concentración y cómo
+                cambia la actividad registrada entre diferentes periodos.
+            </p>
+        </section>
+
+        <section class="map-filters card">
+            <div class="card-head">
+                <div>
+                    <h3>Filtros de exploración</h3>
+                    <p>Selecciona el periodo y el área que deseas analizar.</p>
+                </div>
+                <span class="tag">Análisis dinámico</span>
+            </div>
+
+            <div class="map-filter-grid">
+                <div class="map-filter-field">
+                    <label for="filtro-periodo">Periodo de análisis</label>
+                    <select id="filtro-periodo">
+                        <option value="todos">Todos los periodos</option>
+                    </select>
+                </div>
+
+                <div class="map-filter-field">
+                    <label for="filtro-area">Área protegida</label>
+                    <select id="filtro-area">
+                        <option value="todos">Todas las áreas protegidas</option>
+                    </select>
+                </div>
+
+                <button type="button" id="limpiar-filtros" class="map-reset">
+                    ↻ Limpiar filtros
+                </button>
+            </div>
+        </section>
+
+        <section class="map-metrics-section">
+            <div class="section-heading">
+                <div>
+                    <span class="kicker">RESUMEN DE LA SELECCIÓN</span>
+                    <h2>Indicadores geográficos</h2>
+                </div>
+                <span class="tag">Datos del GeoJSON</span>
+            </div>
+
+            <div id="map-summary" class="grid-3">
+                <div class="empty">Cargando indicadores...</div>
+            </div>
+        </section>
+
+        <article class="card map-card">
+            <div class="card-head">
+                <div>
+                    <span class="kicker">EXPLORACIÓN ESPACIAL</span>
+                    <h3>Distribución de alertas en Bolivia</h3>
+                    <p>
+                        Selecciona los elementos del mapa para consultar
+                        sus características y ubicación.
+                    </p>
+                </div>
+                <span class="tag">Mapa interactivo</span>
+            </div>
+
+            <div id="map">
+                <div class="empty">Cargando mapa geográfico...</div>
+            </div>
+
+            <div class="map-legend">
+                <span>
+                    <i class="legend-dot" style="background:#36a66d"></i>
+                    Registros geográficos
+                </span>
+                <span id="map-count">Cargando elementos...</span>
+            </div>
+
+            <div class="map-explanation">
+                <strong>¿Cómo interpretar el mapa?</strong>
+                <p>
+                    Los elementos representan registros geográficos de alertas.
+                    Al seleccionar uno se muestra la información disponible,
+                    como área protegida, departamento, fecha y superficie.
+                </p>
+            </div>
+        </article>
+
+        <section class="map-analysis-intro">
+            <span class="kicker">ANÁLISIS DE SERIES DE TIEMPO</span>
+            <h2>¿Cómo evolucionan las alertas?</h2>
+            <p>
+                El análisis temporal permite estudiar los cambios de los
+                registros ambientales a lo largo de los meses. De esta manera,
+                no solamente observamos dónde existen alertas, sino también
+                cómo varía su cantidad y superficie registrada.
+            </p>
+        </section>
+
+        <section class="map-charts-grid">
+
+            <article class="card map-chart-card">
+                <div class="card-head">
+                    <div>
+                        <h3>📈 Evolución mensual de alertas</h3>
+                        <p>Comportamiento de los registros por periodo.</p>
+                    </div>
+                    <span class="tag">Temporal</span>
+                </div>
+
+                <div class="map-chart">
+                    <canvas id="chart-mensual"></canvas>
+                </div>
+
+                <div class="map-explanation">
+                    <strong>¿Qué muestra?</strong>
+                    <p id="explicacion-mensual">
+                        Preparando interpretación...
+                    </p>
+                </div>
+            </article>
+
+            <article class="card map-chart-card">
+                <div class="card-head">
+                    <div>
+                        <h3>📊 Alertas por área protegida</h3>
+                        <p>Comparación de las áreas con más registros.</p>
+                    </div>
+                    <span class="tag">Comparación</span>
+                </div>
+
+                <div class="map-chart">
+                    <canvas id="chart-areas"></canvas>
+                </div>
+
+                <div class="map-explanation">
+                    <strong>¿Qué muestra?</strong>
+                    <p id="explicacion-areas">
+                        Preparando interpretación...
+                    </p>
+                </div>
+            </article>
+
+            <article class="card map-chart-card map-chart-wide">
+                <div class="card-head">
+                    <div>
+                        <h3>🌱 Superficie registrada por mes</h3>
+                        <p>Variación de la superficie asociada a las alertas.</p>
+                    </div>
+                    <span class="tag">Hectáreas</span>
+                </div>
+
+                <div class="map-chart map-chart-large">
+                    <canvas id="chart-superficie"></canvas>
+                </div>
+
+                <div class="map-explanation">
+                    <strong>¿Qué muestra?</strong>
+                    <p id="explicacion-superficie">
+                        Preparando interpretación...
+                    </p>
+                </div>
+            </article>
+
+        </section>
+
+        <section class="map-methodology">
+            <div class="map-method-icon">🧭</div>
+            <div>
+                <span class="kicker">METODOLOGÍA</span>
+                <h3>¿Cómo funciona este análisis?</h3>
+                <p>
+                    Primero se carga el archivo GeoJSON generado durante el
+                    procesamiento de los datos. Después se leen sus propiedades
+                    y se organizan los registros por fecha, área protegida y
+                    superficie. Finalmente, Leaflet representa la información
+                    espacial y Chart.js construye los gráficos estadísticos.
+                </p>
+                <p>
+                    Los filtros permiten seleccionar un periodo o un área
+                    específica. Al cambiar la selección, el mapa, los
+                    indicadores y los gráficos se actualizan utilizando
+                    únicamente los registros correspondientes.
+                </p>
+            </div>
+        </section>
+
+        <div class="map-warning">
+            <strong>⚠ Nota de interpretación</strong>
+            <p>
+                Las alertas son registros de monitoreo y no representan por sí
+                solas deforestación confirmada. La superficie mostrada depende
+                de los datos disponibles y de la calidad de los registros.
+            </p>
+        </div>
+
+        <footer class="footer">
+            <b>🌿 EcoBol</b>
+            <span>Sistema de análisis y monitoreo ambiental de Bolivia.</span>
+            <span>Monitorear · Analizar · Proteger</span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/eco-assets/js/comun.js"></script>
+<script src="/eco-assets/js/mapa.js"></script>
+
+</body>
+</html>
+

@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EcoBol | Bitácora de actividades</title>
+
+    <link rel="stylesheet" href="/eco-base.css">
+    <link rel="stylesheet" href="/eco-assets/css/paginas.css">
+</head>
+
+<body class="eco-page">
+
+<div class="eco-layout">
+
+    <!-- BARRA LATERAL -->
+    <aside class="eco-sidebar">
+
+        <a class="eco-brand" href="/analitica">
+            <span class="eco-brand-icon">🌿</span>
+            <span>
+                <strong>EcoBol</strong>
+                <small>Inteligencia ambiental</small>
+            </span>
+        </a>
+
+        <div class="eco-nav-label">MENÚ PRINCIPAL</div>
+
+        <nav class="eco-nav">
+
+            <a href="/analitica">
+                <span>▦</span> Resumen general
+            </a>
+
+            <a href="/analitica/series">
+                <span>⌁</span> Series temporales
+            </a>
+
+            <a href="/analitica/predicciones">
+                <span>◷</span> Predicciones
+            </a>
+
+            <a href="/analitica/anomalias">
+                <span>⌕</span> Detección de anomalías
+            </a>
+
+            <a href="/analitica/sentimientos">
+                <span>◉</span> Análisis de sentimientos
+            </a>
+
+            <a href="/analitica/mapa">
+                <span>⌖</span> Mapa ambiental
+            </a>
+
+            <a href="/analitica/bitacora" class="active">
+                <span>▤</span> Bitácora
+            </a>
+
+        </nav>
+
+        <div class="eco-sidebar-bottom">
+
+            <div class="eco-sidebar-info">
+                <span>🌎</span>
+                <strong>Monitoreo ambiental</strong>
+                <small>Bolivia · Áreas protegidas</small>
+            </div>
+
+            <a href="/chatbot" class="eco-chat-link">
+                ✦ Abrir asistente EcoBol
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="eco-main">
+
+        <!-- ENCABEZADO -->
+        <header class="topbar">
+
+            <div>
+                <div class="crumb">
+                    EcoBol / <b>Bitácora de actividades</b>
+                </div>
+
+                <h1>Bitácora de actividades</h1>
+
+                <p class="subtitle">
+                    Plataforma de análisis ambiental de Bolivia
+                </p>
+            </div>
+
+            <div class="status">
+
+                <span class="dot" id="status-dot"></span>
+
+                <span id="estado">Conectando...</span>
+
+                <div class="profile">
+                    <div class="profile-icon">🌎</div>
+
+                    <div>
+                        <strong>EcoBol</strong>
+                        <small>Sistema ambiental</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PRESENTACIÓN -->
+        <section class="page-head">
+
+            <div>
+                <span class="kicker">SEGUIMIENTO DEL PROYECTO</span>
+
+                <h2>Bitácora de actividades</h2>
+
+                <p>
+                    Registro y seguimiento de los avances realizados
+                    durante el desarrollo de EcoBol.
+                </p>
+            </div>
+
+            <span class="tag">EcoBol · Bolivia</span>
+
+        </section>
+
+
+        <!-- FORMULARIO DE REGISTRO -->
+        <article class="card">
+
+            <div class="card-head">
+
+                <div>
+                    <h3>Registrar actividad</h3>
+
+                    <p>
+                        Agrega avances, tareas y trabajos realizados
+                        durante el desarrollo del proyecto.
+                    </p>
+                </div>
+
+                <span class="tag">Registro local</span>
+
+            </div>
+
+
+            <form id="form-bitacora">
+
+                <div class="form-row">
+
+                    <div class="field">
+                        <label for="fecha">Fecha</label>
+
+                        <input
+                            type="date"
+                            id="fecha"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="field">
+                        <label for="categoria">Categoría</label>
+
+                        <select id="categoria">
+
+                            <option>Procesamiento de datos</option>
+
+                            <option>Series temporales</option>
+
+                            <option>Predicciones</option>
+
+                            <option>Detección de anomalías</option>
+
+                            <option>Análisis de sentimientos</option>
+
+                            <option>Mapa ambiental</option>
+
+                            <option>Interfaz y desarrollo</option>
+
+                            <option>Documentación</option>
+
+                        </select>
+                    </div>
+
+                </div>
+
+
+                <div class="field" style="margin-top:12px">
+
+                    <label for="actividad">
+                        Actividad realizada
+                    </label>
+
+                    <input
+                        id="actividad"
+                        maxlength="150"
+                        placeholder="Ej. Se ejecutó el análisis mensual de alertas"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="field" style="margin-top:12px">
+
+                    <label for="detalle">
+                        Descripción
+                    </label>
+
+                    <textarea
+                        id="detalle"
+                        maxlength="700"
+                        placeholder="Describe brevemente el trabajo realizado..."
+                    ></textarea>
+
+                </div>
+
+
+                <button
+                    class="btn"
+                    type="submit"
+                    style="margin-top:14px"
+                >
+                    ✚ Guardar actividad
+                </button>
+
+            </form>
+
+        </article>
+
+
+        <!-- HISTORIAL -->
+        <article class="card">
+
+            <div class="card-head">
+
+                <div>
+                    <h3>Historial de actividades</h3>
+
+                    <p>
+                        Consulta las actividades registradas
+                        en este navegador.
+                    </p>
+                </div>
+
+                <button
+                    class="btn light"
+                    id="exportar"
+                    type="button"
+                >
+                    ↓ Exportar CSV
+                </button>
+
+            </div>
+
+
+            <div id="lista-bitacora">
+
+                <div class="empty">
+                    Todavía no hay actividades registradas.
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- NOTA -->
+        <div class="note">
+            La bitácora de esta primera versión se guarda en el
+            almacenamiento local del navegador. Para compartirla
+            entre equipos posteriormente habrá que conectarla
+            a una base de datos.
+        </div>
+
+
+        <!-- PIE DE PÁGINA -->
+        <footer class="footer">
+
+            <b>🌿 EcoBol</b>
+
+            <span>
+                Sistema de análisis y predicción ambiental de Bolivia.
+            </span>
+
+            <span>
+                Monitorear · Analizar · Proteger
+            </span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- SCRIPTS -->
+<script src="/eco-assets/js/comun.js"></script>
+
+<script src="/eco-assets/js/bitacora.js"></script>
+
+</body>
+</html>

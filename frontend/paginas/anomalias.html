@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoBol | Detección de anomalías</title>
+<link rel="stylesheet" href="/eco-base.css">
+<link rel="stylesheet" href="/nombre-del-modulo.css">
+<link rel="stylesheet" href="/eco-assets/css/paginas.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body class="eco-page">
+    <div class="eco-layout">
+
+     
+<aside class="eco-sidebar">
+
+    <a class="eco-brand" href="/analitica">
+        <span class="eco-brand-icon">🌿</span>
+        <span>
+            <strong>EcoBol</strong>
+            <small>Inteligencia ambiental</small>
+        </span>
+    </a>
+
+    <div class="eco-nav-label">MENÚ PRINCIPAL</div>
+
+    <nav class="eco-nav">
+        <a href="/analitica">
+            <span>▦</span> Resumen general
+        </a>
+
+        <a href="/analitica/series">
+            <span>⌁</span> Series temporales
+        </a>
+
+        <a href="/analitica/predicciones">
+            <span>◷</span> Predicciones
+        </a>
+
+        <a href="/analitica/anomalias" class="active">
+            <span>⌕</span> Detección de anomalías
+        </a>
+
+        <a href="/analitica/sentimientos">
+            <span>◉</span> Análisis de sentimientos
+        </a>
+
+        <a href="/analitica/mapa">
+            <span>⌖</span> Mapa ambiental
+        </a>
+
+        <a href="/analitica/bitacora">
+            <span>▤</span> Bitácora
+        </a>
+    </nav>
+
+    <div class="eco-sidebar-bottom">
+
+        <div class="eco-sidebar-info">
+            <span>🌎</span>
+            <strong>Monitoreo ambiental</strong>
+            <small>Bolivia · Áreas protegidas</small>
+        </div>
+
+        <a href="/chatbot" class="eco-chat-link">
+            ✦ Abrir asistente EcoBol
+        </a>
+
+    </div>
+
+</aside>
+
+<main class="eco-main">
+ <header class="topbar">
+  <div><div class="crumb">EcoBol / <b>Detección de anomalías</b></div><h1>Detección de anomalías</h1><p class="subtitle">Plataforma de análisis ambiental de Bolivia</p></div>
+  <div class="status"><span class="dot" id="status-dot"></span><span id="estado">Conectando...</span><div class="profile"><div class="profile-icon">🌎</div><div><strong>EcoBol</strong><small>Sistema ambiental</small></div></div></div>
+ </header>
+ <section class="page-head"><div><span class="kicker">ANÁLISIS NO SUPERVISADO</span><h2>Detección de anomalías</h2><p>Identificación de periodos con comportamientos inusuales mediante distintos métodos.</p></div><span class="tag">EcoBol · Bolivia</span></section>
+ 
+<div class="grid-3">
+ <div class="metric"><label>MESES OBSERVADOS</label><strong id="n-observados">—</strong><small>Registros evaluados</small></div>
+ <div class="metric"><label>ANOMALÍAS COMBINADAS</label><strong id="n-anomalias">—</strong><small>Marcadas por la regla del análisis</small></div>
+ <div class="metric"><label>MÉTODOS</label><strong>3</strong><small>Z-Score, Isolation Forest y LOF</small></div>
+</div>
+<article class="card"><div class="card-head"><div><h3>Alertas y periodos detectados</h3><p>Los puntos destacados corresponden a meses marcados como anómalos</p></div><span class="tag">Detección</span></div><div class="chart-wrap tall"><canvas id="chart-anomalias"></canvas></div></article>
+<div class="grid">
+ <article class="card"><div class="card-head"><div><h3>Coincidencia por método</h3><p>Número de registros señalados por cada algoritmo</p></div></div><div class="chart-wrap"><canvas id="chart-metodos"></canvas></div></article>
+ <article class="card"><div class="card-head"><div><h3>Resumen de detecciones</h3><p>Distribución de coincidencias entre métodos</p></div></div><div class="chart-wrap"><canvas id="chart-coincidencias"></canvas></div></article>
+</div>
+<article class="card"><div class="card-head"><div><h3>Meses identificados</h3><p>Detalle de las señales detectadas por cada método</p></div></div><div id="tabla-anomalias" class="table-wrap"><div class="empty">Cargando anomalías...</div></div></article>
+<div class="note warn">Las anomalías son señales estadísticas exploratorias. No confirman por sí solas deforestación ni determinan sus causas.</div>
+
+ <footer class="footer"><b>🌿 EcoBol</b><span>Sistema de análisis y predicción ambiental de Bolivia.</span><span>Monitorear · Analizar · Proteger</span></footer>
+</main>
+</div>
+<script src="/eco-assets/js/comun.js"></script>
+<script src="/eco-assets/js/anomalias.js"></script>
+</body>
+</html>

@@ -1,0 +1,470 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EcoBol | Monitoreo ambiental</title>
+
+    <link rel="stylesheet" href="/analitica.css">
+
+    <!-- Leaflet -->
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body class="dashboard-page">
+
+<div class="eco-layout app-layout">
+
+    <aside class="eco-sidebar">
+
+    <a class="eco-brand" href="/analitica">
+        <span class="eco-brand-icon">🌿</span>
+        <span>
+            <strong>EcoBol</strong>
+            <small>Inteligencia ambiental</small>
+        </span>
+    </a>
+
+    <div class="eco-nav-label">MENÚ PRINCIPAL</div>
+
+    <nav class="eco-nav">
+
+        <a class="active" href="/analitica">
+            <span>▦</span> Resumen general
+        </a>
+
+        <a href="/analitica/series">
+            <span>⌁</span> Series temporales
+        </a>
+
+        <a href="/analitica/predicciones">
+            <span>◷</span> Predicciones
+        </a>
+
+        <a href="/analitica/anomalias">
+            <span>⌕</span> Detección de anomalías
+        </a>
+
+        <a href="/analitica/sentimientos">
+            <span>◉</span> Análisis de sentimientos
+        </a>
+
+        <a href="/analitica/mapa">
+            <span>⌖</span> Mapa de Bolivia
+        </a>
+
+        <a href="/analitica/bitacora">
+            <span>▤</span> Bitácora
+        </a>
+
+    </nav>
+
+    <div class="eco-sidebar-bottom">
+
+        <div class="eco-sidebar-info">
+            <span>🌎</span>
+            <strong>Monitoreo ambiental</strong>
+            <small>Bolivia · Áreas protegidas</small>
+        </div>
+
+        <a href="/chatbot/index.html" class="eco-chat-link">
+            ✦ Abrir asistente EcoBol
+        </a>
+
+    </div>
+
+</aside>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="eco-main main-content">
+
+        <!-- ENCABEZADO -->
+        <header class="topbar">
+
+            <div>
+                <span class="breadcrumb">
+                    EcoBol / <strong>Resumen general</strong>
+                </span>
+
+                <h1>Panel de monitoreo ambiental</h1>
+
+                <p class="topbar-subtitle">
+                    Análisis de la cobertura forestal en Bolivia
+                </p>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="system-indicator">
+                    <span class="status-dot" id="status-dot"></span>
+                    <span id="estado">Conectando...</span>
+                </div>
+
+                <div class="profile">
+                    <div class="profile-icon">🌎</div>
+
+                    <div>
+                        <strong>EcoBol</strong>
+                        <small>Sistema ambiental</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PORTADA -->
+        <section class="hero" id="resumen">
+
+            <div class="hero-content">
+
+                <span class="eyebrow">
+                    PLATAFORMA DE ANÁLISIS AMBIENTAL DE BOLIVIA
+                </span>
+
+                <h2>
+                    Comprender los cambios del bosque.
+                    <span>Anticipar para proteger.</span>
+                </h2>
+
+                <p>
+                    Sistema de análisis y predicción de la pérdida
+                    de cobertura forestal en áreas protegidas de Bolivia,
+                    mediante datos ambientales y modelos de series temporales.
+                </p>
+
+                <a href="/analitica/series" class="hero-button">
+                    Explorar análisis <span>→</span>
+                </a>
+
+            </div>
+
+            <div class="hero-decoration">
+                <div class="hero-circle">🌳</div>
+
+                <div class="hero-caption">
+                    BOLIVIA
+                    <strong>Patrimonio natural</strong>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- INDICADORES -->
+        <section class="section-block">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-kicker">VISTA GENERAL</span>
+                    <h2>Indicadores del sistema</h2>
+
+                    <p>
+                        Estado de los módulos de análisis de EcoBol.
+                    </p>
+                </div>
+
+                <span class="update-label">
+                    ● Información del sistema
+                </span>
+
+            </div>
+
+
+            <div class="metrics-grid">
+
+                <article class="metric-card metric-green">
+
+                    <div class="metric-top">
+                        <span class="metric-icon">⌁</span>
+                        <span class="metric-label">SERIES TEMPORALES</span>
+                    </div>
+
+                    <h3 id="indicador-series">—</h3>
+
+                    <p>Registros temporales</p>
+
+                    <span class="metric-note">
+                        Comportamiento de las alertas
+                    </span>
+
+                </article>
+
+
+                <article class="metric-card metric-blue">
+
+                    <div class="metric-top">
+                        <span class="metric-icon">◷</span>
+                        <span class="metric-label">PREDICCIONES</span>
+                    </div>
+
+                    <h3 id="indicador-predicciones">—</h3>
+
+                    <p>Modelo predictivo</p>
+
+                    <span class="metric-note">
+                        Proyección de tendencias
+                    </span>
+
+                </article>
+
+
+                <article class="metric-card metric-orange">
+
+                    <div class="metric-top">
+                        <span class="metric-icon">⌁</span>
+                        <span class="metric-label">ANOMALÍAS</span>
+                    </div>
+
+                    <h3 id="indicador-anomalias">—</h3>
+
+                    <p>Detecciones realizadas</p>
+
+                    <span class="metric-note">
+                        Comportamientos inusuales
+                    </span>
+
+                </article>
+
+
+                <article class="metric-card metric-purple">
+
+                    <div class="metric-top">
+                        <span class="metric-icon">♡</span>
+                        <span class="metric-label">SENTIMIENTOS</span>
+                    </div>
+
+                    <h3 id="indicador-sentimientos">—</h3>
+
+                    <p>Comentarios analizados</p>
+
+                    <span class="metric-note">
+                        Opinión pública ambiental
+                    </span>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- RESUMEN DE SERIES -->
+        <section class="section-block">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-kicker">COMPORTAMIENTO HISTÓRICO</span>
+                    <h2>Actividad forestal registrada</h2>
+
+                    <p>
+                        Evolución mensual de las alertas detectadas en Bolivia.
+                    </p>
+                </div>
+
+                <a href="/analitica/series" class="text-link">
+                    Ver análisis completo →
+                </a>
+
+            </div>
+
+
+            <article class="content-card">
+
+                <div class="card-heading">
+
+                    <div>
+                        <h3>Evolución de alertas ambientales</h3>
+
+                        <p>
+                            Cantidad de alertas registradas por periodo.
+                        </p>
+                    </div>
+
+                    <span class="chart-symbol">⌁</span>
+
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="grafica-resumen"></canvas>
+                </div>
+
+                <div id="mensaje-series" class="chart-message"></div>
+
+            </article>
+
+        </section>
+
+
+        <!-- MÓDULOS -->
+        <section class="section-block">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-kicker">HERRAMIENTAS DE ANÁLISIS</span>
+                    <h2>Módulos de EcoBol</h2>
+
+                    <p>
+                        Accede a cada herramienta para consultar
+                        sus resultados detallados.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="modules-grid">
+
+                <a href="/analitica/series" class="module-card">
+
+                    <div class="module-icon green-icon">⌁</div>
+
+                    <div>
+                        <h3>Series temporales</h3>
+
+                        <p>
+                            Estudio de la evolución histórica
+                            de las alertas forestales.
+                        </p>
+                    </div>
+
+                    <span class="module-arrow">→</span>
+
+                </a>
+
+
+                <a href="/analitica/predicciones" class="module-card">
+
+                    <div class="module-icon blue-icon">◷</div>
+
+                    <div>
+                        <h3>Predicciones</h3>
+
+                        <p>
+                            Proyecciones futuras y evaluación
+                            de los modelos utilizados.
+                        </p>
+                    </div>
+
+                    <span class="module-arrow">→</span>
+
+                </a>
+
+
+                <a href="/analitica/anomalias" class="module-card">
+
+                    <div class="module-icon orange-icon">⌁</div>
+
+                    <div>
+                        <h3>Detección de anomalías</h3>
+
+                        <p>
+                            Identificación de comportamientos
+                            inusuales en los registros.
+                        </p>
+                    </div>
+
+                    <span class="module-arrow">→</span>
+
+                </a>
+
+
+                <a href="/analitica/sentimientos" class="module-card">
+
+                    <div class="module-icon purple-icon">♡</div>
+
+                    <div>
+                        <h3>Análisis de sentimientos</h3>
+
+                        <p>
+                            Clasificación de comentarios
+                            relacionados con el medioambiente.
+                        </p>
+                    </div>
+
+                    <span class="module-arrow">→</span>
+
+                </a>
+
+
+                <a href="/analitica/mapa" class="module-card">
+
+                    <div class="module-icon green-icon">⌖</div>
+
+                    <div>
+                        <h3>Mapa ambiental</h3>
+
+                        <p>
+                            Distribución geográfica de las
+                            alertas en el territorio boliviano.
+                        </p>
+                    </div>
+
+                    <span class="module-arrow">→</span>
+
+                </a>
+
+
+                <a href="/analitica/bitacora" class="module-card">
+
+                    <div class="module-icon blue-icon">▤</div>
+
+                    <div>
+                        <h3>Bitácora</h3>
+
+                        <p>
+                            Registro y seguimiento de las
+                            actividades realizadas.
+                        </p>
+                    </div>
+
+                    <span class="module-arrow">→</span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- PIE DE PÁGINA -->
+        <footer class="footer">
+
+            <div class="footer-brand">
+                🌿 <strong>EcoBol</strong>
+            </div>
+
+            <p>
+                Sistema de análisis y predicción ambiental de Bolivia.
+            </p>
+
+            <span>
+                Monitorear · Analizar · Proteger
+            </span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- LIBRERÍAS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<!-- JAVASCRIPT -->
+<script src="/analitica.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoBol | Análisis de sentimientos</title>
+
+    <link rel="stylesheet" href="/eco-base.css">
+    <link rel="stylesheet" href="/eco-assets/css/paginas.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="eco-page sent-page">
+<div class="eco-layout">
+
+    <aside class="eco-sidebar">
+        <a class="eco-brand" href="/analitica">
+            <span class="eco-brand-icon">🌿</span>
+            <span><strong>EcoBol</strong><small>Inteligencia ambiental</small></span>
+        </a>
+
+        <div class="eco-nav-label">MENÚ PRINCIPAL</div>
+        <nav class="eco-nav">
+            <a href="/analitica"><span>▦</span> Resumen general</a>
+            <a href="/analitica/series"><span>⌁</span> Series temporales</a>
+            <a href="/analitica/predicciones"><span>◷</span> Predicciones</a>
+            <a href="/analitica/anomalias"><span>⌕</span> Detección de anomalías</a>
+            <a href="/analitica/sentimientos" class="active"><span>◉</span> Análisis de sentimientos</a>
+            <a href="/analitica/mapa"><span>⌖</span> Mapa ambiental</a>
+            <a href="/analitica/bitacora"><span>▤</span> Bitácora</a>
+        </nav>
+
+        <div class="eco-sidebar-bottom">
+            <div class="eco-sidebar-info">
+                <span>🌎</span>
+                <strong>Monitoreo ambiental</strong>
+                <small>Bolivia · Áreas protegidas</small>
+            </div>
+            <a href="/chatbot" class="eco-chat-link">✦ Abrir asistente EcoBol</a>
+        </div>
+    </aside>
+
+    <main class="eco-main">
+
+        <header class="sent-topbar">
+            <div>
+                <div class="sent-crumb">EcoBol / <b>Análisis de sentimientos</b></div>
+                <h1>Análisis de sentimientos</h1>
+                <p>Interpretación de comentarios sobre la temática ambiental</p>
+            </div>
+            <div class="sent-status">
+                <span class="sent-status-dot" id="status-dot"></span>
+                <span id="estado">Conectando...</span>
+            </div>
+        </header>
+
+        <!-- HERO -->
+        <section class="sent-hero">
+            <div class="sent-hero-content">
+                <span class="sent-eyebrow">OBSERVATORIO DE OPINIÓN AMBIENTAL</span>
+                <h2>Las opiniones también cuentan la historia del medio ambiente.</h2>
+                <p>
+                    EcoBol analiza comentarios relacionados con el entorno natural
+                    para identificar expresiones positivas, negativas y neutrales.
+                    Esta información permite explorar cómo se expresan las personas
+                    sobre diferentes temas ambientales.
+                </p>
+                <div class="sent-hero-tags">
+                    <span>🌳 Conservación</span>
+                    <span>💧 Recursos hídricos</span>
+                    <span>🐾 Biodiversidad</span>
+                    <span>♻️ Cuidado ambiental</span>
+                </div>
+            </div>
+            <div class="sent-hero-decoration">🌿</div>
+        </section>
+
+        <!-- INTRODUCCIÓN -->
+        <section class="sent-intro">
+            <div>
+                <span class="sent-section-label">¿QUÉ ESTAMOS ANALIZANDO?</span>
+                <h2>La percepción ambiental expresada en textos</h2>
+                <p>
+                    El análisis de sentimientos es una técnica de procesamiento
+                    de lenguaje natural que permite clasificar textos según la
+                    orientación de las palabras que contienen. En este módulo se
+                    utiliza un diccionario de términos en español para explorar
+                    los comentarios registrados en EcoBol.
+                </p>
+            </div>
+            <div class="sent-intro-icon">💬</div>
+        </section>
+
+        <!-- INDICADORES -->
+        <section class="sent-kpis">
+            <article class="sent-kpi kpi-total">
+                <div class="sent-kpi-top"><span>COMENTARIOS ANALIZADOS</span><i>💬</i></div>
+                <strong id="total-comentarios">—</strong>
+                <small>Total de registros procesados</small>
+            </article>
+            <article class="sent-kpi kpi-positive">
+                <div class="sent-kpi-top"><span>SENTIMIENTO POSITIVO</span><i>🌱</i></div>
+                <strong id="porcentaje-positivo">—</strong>
+                <small><span id="cantidad-positivo">—</span> comentarios</small>
+            </article>
+            <article class="sent-kpi kpi-negative">
+                <div class="sent-kpi-top"><span>SENTIMIENTO NEGATIVO</span><i>⚠️</i></div>
+                <strong id="porcentaje-negativo">—</strong>
+                <small><span id="cantidad-negativo">—</span> comentarios</small>
+            </article>
+            <article class="sent-kpi kpi-neutral">
+                <div class="sent-kpi-top"><span>SENTIMIENTO NEUTRAL</span><i>🌎</i></div>
+                <strong id="porcentaje-neutral">—</strong>
+                <small><span id="cantidad-neutral">—</span> comentarios</small>
+            </article>
+        </section>
+
+        <!-- DISTRIBUCIÓN -->
+        <section class="sent-section-heading">
+            <div>
+                <span class="sent-section-label">RESULTADOS DEL ANÁLISIS</span>
+                <h2>Distribución de sentimientos</h2>
+                <p>Comparación de las categorías encontradas en los comentarios.</p>
+            </div>
+            <span class="sent-chip">Datos procesados</span>
+        </section>
+
+        <section class="sent-chart-grid">
+            <article class="sent-panel">
+                <div class="sent-panel-heading">
+                    <div><span class="sent-number">01 / DISTRIBUCIÓN</span>
+                    <h3>Clasificación general</h3>
+                    <p>Proporción de comentarios por sentimiento.</p></div>
+                    <span class="sent-panel-icon">◉</span>
+                </div>
+                <div class="sent-chart-box"><canvas id="chart-sentimientos"></canvas></div>
+                <div class="sent-explanation">
+                    <b>¿Cómo se interpreta?</b>
+                    <p>El gráfico permite observar qué categoría concentra más comentarios. Un porcentaje mayor indica una mayor frecuencia de esa clasificación dentro de los registros analizados.</p>
+                </div>
+            </article>
+
+            <article class="sent-panel">
+                <div class="sent-panel-heading">
+                    <div><span class="sent-number">RESUMEN DE RESULTADOS</span>
+                    <h3>Conteo por categoría</h3>
+                    <p>Cantidad y porcentaje de cada clasificación.</p></div>
+                    <span class="sent-panel-icon">▤</span>
+                </div>
+                <div id="resumen-sentimientos" class="sent-summary">
+                    <div class="empty">Cargando resultados...</div>
+                </div>
+                <div class="sent-explanation">
+                    <b>Lectura de los resultados</b>
+                    <p>Los conteos muestran cuántos comentarios fueron asignados a cada categoría por el procedimiento de clasificación léxica.</p>
+                </div>
+            </article>
+        </section>
+
+        <!-- MÓDULOS -->
+        <section class="sent-section-heading">
+            <div>
+                <span class="sent-section-label">COMPARACIÓN TEMÁTICA</span>
+                <h2>Sentimientos por módulo</h2>
+                <p>Observa cómo se distribuyen las clasificaciones en cada módulo disponible.</p>
+            </div>
+        </section>
+
+        <article class="sent-panel sent-panel-wide">
+            <div class="sent-panel-heading">
+                <div><span class="sent-number">02 / COMPARACIÓN</span>
+                <h3>Distribución por módulo de EcoBol</h3>
+                <p>Conteo de comentarios positivos, neutrales y negativos.</p></div>
+                <span class="sent-panel-icon">▥</span>
+            </div>
+            <div id="contenedor-modulos" class="sent-chart-box">
+                <canvas id="chart-modulos"></canvas>
+            </div>
+            <div class="sent-explanation">
+                <b>¿Qué nos permite conocer?</b>
+                <p>Permite comparar los módulos incluidos en los datos. Las diferencias pueden orientar la revisión de temas que generan más participación o comentarios de determinada clasificación.</p>
+            </div>
+        </article>
+
+        <!-- EVOLUCIÓN MENSUAL -->
+        <section class="sent-section-heading">
+            <div>
+                <span class="sent-section-label">COMPORTAMIENTO TEMPORAL</span>
+                <h2>Evolución mensual de los sentimientos</h2>
+                <p>Seguimiento de las clasificaciones a través del tiempo.</p>
+            </div>
+        </section>
+
+        <article class="sent-panel sent-panel-wide">
+            <div class="sent-panel-heading">
+                <div><span class="sent-number">03 / EVOLUCIÓN</span>
+                <h3>Variación mensual</h3>
+                <p>Cantidad de comentarios clasificados en cada periodo.</p></div>
+                <span class="sent-panel-icon">⌁</span>
+            </div>
+            <div id="contenedor-mensual" class="sent-chart-box sent-chart-tall">
+                <canvas id="chart-mensual"></canvas>
+            </div>
+            <div class="sent-explanation">
+                <b>¿Cómo leer esta evolución?</b>
+                <p>Las líneas representan el número de comentarios de cada categoría por mes. Un aumento indica más registros clasificados en ese periodo, no necesariamente un cambio en la opinión de toda la población.</p>
+            </div>
+        </article>
+
+        <!-- GALERÍA AMBIENTAL -->
+        <section class="sent-section-heading">
+            <div>
+                <span class="sent-section-label">CONTEXTO AMBIENTAL DE BOLIVIA</span>
+                <h2>El entorno que buscamos comprender y proteger</h2>
+                <p>Los comentarios se relacionan con un territorio diverso, sus ecosistemas y sus desafíos ambientales.</p>
+            </div>
+        </section>
+
+        <section class="sent-photo-grid">
+            <article class="sent-photo-card">
+                <img src="/img/amazonia.jpg" alt="Bosques amazónicos">
+                <div><span>ECOSISTEMAS</span><h3>Bosques y Amazonía</h3>
+                <p>La conservación de los bosques es fundamental para la biodiversidad y el equilibrio ecológico.</p></div>
+            </article>
+            <article class="sent-photo-card">
+                <img src="/img/lagotiticaca.jpg" alt="Lago Titicaca">
+                <div><span>RECURSOS HÍDRICOS</span><h3>Lagos y ríos</h3>
+                <p>El cuidado del agua es esencial para las comunidades, la fauna y los ecosistemas.</p></div>
+            </article>
+            <article class="sent-photo-card">
+                <img src="/img/oso.jpg" alt="Fauna silvestre de Bolivia">
+                <div><span>BIODIVERSIDAD</span><h3>Fauna silvestre</h3>
+                <p>La protección de las especies contribuye a conservar el patrimonio natural boliviano.</p></div>
+            </article>
+            <article class="sent-photo-card">
+                <img src="/img/sajama.jpg" alt="Paisaje del Sajama">
+                <div><span>ÁREAS PROTEGIDAS</span><h3>Parques y reservas</h3>
+                <p>Las áreas protegidas ayudan a preservar paisajes, especies y procesos naturales.</p></div>
+            </article>
+        </section>
+
+        <!-- METODOLOGÍA -->
+        <section class="sent-method">
+            <div class="sent-section-label">PROCESAMIENTO DE TEXTO</div>
+            <h2>¿Cómo se realiza el análisis?</h2>
+            <p class="sent-method-intro">El módulo utiliza un procedimiento de clasificación léxica implementado en R.</p>
+
+            <div class="sent-method-grid">
+                <article><span>01</span><i>📥</i><h3>Lectura de datos</h3>
+                    <p>Se leen los comentarios y el diccionario de palabras en español desde los archivos CSV.</p></article>
+                <article><span>02</span><i>🔤</i><h3>Tokenización</h3>
+                    <p>Los comentarios se separan en palabras para facilitar su comparación con el diccionario.</p></article>
+                <article><span>03</span><i>📚</i><h3>Comparación léxica</h3>
+                    <p>Las palabras encontradas se relacionan con las categorías de sentimiento del lexicón.</p></article>
+                <article><span>04</span><i>📊</i><h3>Clasificación</h3>
+                    <p>Se calcula un puntaje con las coincidencias positivas y negativas para asignar una categoría.</p></article>
+                <article><span>05</span><i>📈</i><h3>Resultados</h3>
+                    <p>Se generan resúmenes por módulo, por mes y registros individuales clasificados.</p></article>
+            </div>
+
+            <div class="sent-formula">
+                <b>Regla de clasificación utilizada</b>
+                <p>Puntaje = cantidad de palabras positivas − cantidad de palabras negativas.</p>
+                <div class="sent-formula-tags">
+                    <span class="positive">Puntaje mayor que 0: positivo</span>
+                    <span class="negative">Puntaje menor que 0: negativo</span>
+                    <span class="neutral">Puntaje igual a 0: neutral</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERPRETACIÓN -->
+        <section class="sent-interpretation">
+            <div class="sent-interpret-icon">🔎</div>
+            <div>
+                <span class="sent-section-label">INTERPRETACIÓN RESPONSABLE</span>
+                <h2>¿Qué significan estos resultados?</h2>
+                <p>
+                    Los resultados permiten explorar la orientación de los comentarios
+                    disponibles en EcoBol. Pueden ayudar a identificar temas que merecen
+                    mayor revisión, pero no permiten afirmar por sí solos qué piensa toda
+                    la población boliviana ni determinar las causas de una problemática ambiental.
+                </p>
+            </div>
+        </section>
+
+        <!-- TABLA -->
+        <section class="sent-section-heading">
+            <div>
+                <span class="sent-section-label">DETALLE DE LOS DATOS</span>
+                <h2>Comentarios clasificados</h2>
+                <p>Consulta una muestra de los registros procesados.</p>
+            </div>
+        </section>
+
+        <article class="sent-panel">
+            <div class="sent-panel-heading">
+                <div><h3>Registros individuales</h3>
+                <p>Fecha, módulo, texto y clasificación asignada.</p></div>
+                <span class="sent-chip">Detalle</span>
+            </div>
+            <div id="tabla-sentimientos" class="sent-table-wrap">
+                <div class="empty">Cargando comentarios...</div>
+            </div>
+        </article>
+
+        <div class="sent-warning">
+            <span>ⓘ</span>
+            <div><b>Limitaciones del método</b>
+                <p>La clasificación es léxica y depende del diccionario utilizado. Puede no reconocer correctamente negaciones, ironía, expresiones regionales o significados que dependen del contexto. Los resultados deben interpretarse como exploratorios.</p>
+            </div>
+        </div>
+
+        <footer class="eco-footer">
+            <b>🌿 EcoBol</b>
+            <span>Sistema de análisis y predicción ambiental de Bolivia.</span>
+            <span>Monitorear · Analizar · Proteger</span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="/eco-assets/js/comun.js"></script>
+<script src="/eco-assets/js/sentimientos.js"></script>
+</body>
+</html>

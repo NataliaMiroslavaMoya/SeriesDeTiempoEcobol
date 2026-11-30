@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoBol | Análisis de series temporales</title>
+
+    <link rel="stylesheet" href="/eco-assets/css/paginas.css">
+    <link rel="stylesheet" href="/eco-assets/css/series.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="eco-page series-page">
+<div class="eco-layout layout">
+
+    
+<aside class="eco-sidebar">
+
+    <a class="eco-brand" href="/analitica">
+        <span class="eco-brand-icon">🌿</span>
+        <span>
+            <strong>EcoBol</strong>
+            <small>Inteligencia ambiental</small>
+        </span>
+    </a>
+
+    <div class="eco-nav-label">MENÚ PRINCIPAL</div>
+
+    <nav class="eco-nav">
+        <a href="/analitica"><span>▦</span> Resumen general</a>
+        <a class="active" href="/analitica/series"><span>⌁</span> Series temporales</a>
+        <a href="/analitica/predicciones"><span>◷</span> Predicciones</a>
+        <a href="/analitica/anomalias"><span>⌕</span> Detección de anomalías</a>
+        <a href="/analitica/sentimientos"><span>◉</span> Análisis de sentimientos</a>
+        <a href="/analitica/mapa"><span>⌖</span> Mapa de Bolivia</a>
+        <a href="/analitica/bitacora"><span>▤</span> Bitácora</a>
+    </nav>
+
+    <div class="eco-sidebar-bottom">
+        <div class="eco-sidebar-info">
+            <span>🌎</span>
+            <strong>Monitoreo ambiental</strong>
+            <small>Bolivia · Áreas protegidas</small>
+        </div>
+
+        <a href="/chatbot" class="eco-chat-link">
+            ✦ Abrir asistente EcoBol
+        </a>
+    </div>
+
+</aside>
+
+
+    <main class="eco-main main">
+
+        <header class="topbar">
+            <div>
+                <div class="crumb">EcoBol / <b>Series temporales</b></div>
+                <h1>Análisis de series temporales</h1>
+                <p class="subtitle">Evolución mensual de las alertas ambientales en Bolivia</p>
+            </div>
+
+            <div class="status">
+                <span class="dot" id="status-dot"></span>
+                <span id="estado">Conectando...</span>
+                <div class="profile">
+                    <div class="profile-icon">🌎</div>
+                    <div>
+                        <strong>EcoBol</strong>
+                        <small>Sistema ambiental</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="series-hero">
+            <div class="hero-content">
+                <span class="kicker">MÓDULO DE ANÁLISIS TEMPORAL</span>
+                <h2>Comprender el comportamiento ambiental a través del tiempo</h2>
+                <p>
+                    Explora la evolución mensual de las alertas, la superficie registrada,
+                    las variaciones entre periodos y los diferentes conjuntos de datos
+                    disponibles en EcoBol.
+                </p>
+
+                <div class="hero-tags">
+                    <span>📅 Frecuencia mensual</span>
+                    <span>🇧🇴 Bolivia</span>
+                    <span>📊 Análisis estadístico</span>
+                </div>
+            </div>
+
+            <div class="hero-decoration">
+                <div class="hero-circle circle-one"></div>
+                <div class="hero-circle circle-two"></div>
+                <div class="hero-leaf">🌳</div>
+            </div>
+        </section>
+
+        <section class="section-heading">
+            <div>
+                <span class="section-kicker">RESUMEN ESTADÍSTICO</span>
+                <h2>Indicadores principales</h2>
+                <p>Valores calculados a partir de los meses que cuentan con observaciones.</p>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+            <article class="stat-card stat-green">
+                <div class="stat-top">
+                    <span>Alertas registradas</span>
+                    <span class="stat-icon">🔔</span>
+                </div>
+                <strong id="total-alertas">--</strong>
+                <small>Total de alertas observadas</small>
+            </article>
+
+            <article class="stat-card stat-blue">
+                <div class="stat-top">
+                    <span>Superficie registrada</span>
+                    <span class="stat-icon">🌎</span>
+                </div>
+                <strong id="total-superficie">--</strong>
+                <small>Hectáreas acumuladas</small>
+            </article>
+
+            <article class="stat-card stat-purple">
+                <div class="stat-top">
+                    <span>Promedio mensual</span>
+                    <span class="stat-icon">📈</span>
+                </div>
+                <strong id="promedio-alertas">--</strong>
+                <small>Alertas por mes observado</small>
+            </article>
+
+            <article class="stat-card stat-orange">
+                <div class="stat-top">
+                    <span>Meses observados</span>
+                    <span class="stat-icon">📅</span>
+                </div>
+                <strong id="meses-observados">--</strong>
+                <small>De un total de 31 periodos</small>
+            </article>
+        </section>
+
+        <section class="controls-panel">
+            <div>
+                <span class="section-kicker">CONSULTA DE INFORMACIÓN</span>
+                <h3>Explorar los registros</h3>
+                <p>Selecciona un área protegida cuando existan datos disponibles para esa selección.</p>
+            </div>
+
+            <div class="filter-controls">
+                <div class="field">
+                    <label for="area">Área protegida</label>
+                    <select id="area">
+                        <option value="Bolivia">Bolivia (nacional)</option>
+                    </select>
+                </div>
+
+                <button class="btn" id="consultar">Actualizar análisis</button>
+            </div>
+        </section>
+
+        <section class="section-heading">
+            <div>
+                <span class="section-kicker">EVOLUCIÓN TEMPORAL</span>
+                <h2>Comportamiento de las alertas</h2>
+                <p>Observa cómo cambian los registros ambientales durante los periodos disponibles.</p>
+            </div>
+        </section>
+
+        <section class="charts-grid">
+            <article class="chart-card chart-wide">
+                <div class="card-head">
+                    <div>
+                        <h3>📊 Evolución mensual de alertas</h3>
+                        <p>Cantidad de alertas registradas por periodo.</p>
+                    </div>
+                    <span class="chart-label green-label">Cantidad</span>
+                </div>
+                <div class="chart-wrap large-chart">
+                    <canvas id="chart-alertas"></canvas>
+                </div>
+                <div class="chart-explanation">
+                    <strong>¿Qué muestra este gráfico?</strong>
+                    <p>
+                        Permite identificar aumentos, disminuciones y cambios importantes
+                        en la cantidad de alertas registradas. Los espacios sin observaciones
+                        se mantienen como datos ausentes y no como valores iguales a cero.
+                    </p>
+                </div>
+            </article>
+
+            <article class="chart-card chart-wide">
+                <div class="card-head">
+                    <div>
+                        <h3>🌎 Evolución de superficie registrada</h3>
+                        <p>Superficie mensual expresada en hectáreas.</p>
+                    </div>
+                    <span class="chart-label blue-label">Hectáreas</span>
+                </div>
+                <div class="chart-wrap large-chart">
+                    <canvas id="chart-superficie"></canvas>
+                </div>
+                <div class="chart-explanation">
+                    <strong>¿Qué muestra este gráfico?</strong>
+                    <p>
+                        Representa la superficie asociada a las alertas de cada mes.
+                        Permite observar si los cambios en la cantidad de alertas
+                        también se reflejan en la superficie registrada.
+                    </p>
+                </div>
+            </article>
+
+            <article class="chart-card">
+                <div class="card-head">
+                    <div>
+                        <h3>📅 Comparación por año</h3>
+                        <p>Comportamiento mensual agrupado por año.</p>
+                    </div>
+                </div>
+                <div class="chart-wrap">
+                    <canvas id="chart-anual"></canvas>
+                </div>
+                <div class="chart-explanation">
+                    <strong>Interpretación</strong>
+                    <p>
+                        Facilita comparar los meses de distintos años y reconocer
+                        periodos con mayor o menor cantidad de registros.
+                    </p>
+                </div>
+            </article>
+
+            <article class="chart-card">
+                <div class="card-head">
+                    <div>
+                        <h3>📉 Distribución de alertas</h3>
+                        <p>Frecuencia de los valores observados.</p>
+                    </div>
+                </div>
+                <div class="chart-wrap">
+                    <canvas id="chart-distribucion"></canvas>
+                </div>
+                <div class="chart-explanation">
+                    <strong>Interpretación</strong>
+                    <p>
+                        Ayuda a reconocer si los registros se concentran en valores
+                        bajos, intermedios o altos. Los valores extremos pueden influir
+                        en el promedio.
+                    </p>
+                </div>
+            </article>
+        </section>
+
+        <section class="section-heading">
+            <div>
+                <span class="section-kicker">ESTADÍSTICA DESCRIPTIVA</span>
+                <h2>¿Qué nos dicen los datos?</h2>
+                <p>Resumen de las principales medidas estadísticas de la serie.</p>
+            </div>
+        </section>
+
+        <section class="statistics-grid">
+            <article class="info-card">
+                <div class="info-icon">📌</div>
+                <h3>Media o promedio</h3>
+                <strong id="media-alertas">--</strong>
+                <p>
+                    Representa la cantidad promedio de alertas por mes, considerando
+                    solamente los periodos que tienen observaciones.
+                </p>
+            </article>
+
+            <article class="info-card">
+                <div class="info-icon">⚖️</div>
+                <h3>Mediana</h3>
+                <strong id="mediana-alertas">--</strong>
+                <p>
+                    Es el valor central de las observaciones ordenadas. Ayuda a
+                    interpretar la serie sin depender tanto de valores extremos.
+                </p>
+            </article>
+
+            <article class="info-card">
+                <div class="info-icon">⬆️</div>
+                <h3>Valor máximo</h3>
+                <strong id="maximo-alertas">--</strong>
+                <p>
+                    Identifica el mayor número de alertas registrado en un mes
+                    con información disponible.
+                </p>
+            </article>
+
+            <article class="info-card">
+                <div class="info-icon">〰️</div>
+                <h3>Desviación estándar</h3>
+                <strong id="desviacion-alertas">--</strong>
+                <p>
+                    Mide cuánto se dispersan los valores respecto al promedio.
+                    Una desviación alta indica mayor variabilidad.
+                </p>
+            </article>
+        </section>
+
+        <section class="insight-panel">
+            <div class="insight-icon">💡</div>
+            <div>
+                <span class="section-kicker">LECTURA DE RESULTADOS</span>
+                <h3 id="titulo-interpretacion">Interpretación de la serie</h3>
+                <p id="interpretacion">
+                    Cargando la interpretación de los datos...
+                </p>
+            </div>
+        </section>
+
+        <section class="section-heading">
+            <div>
+                <span class="section-kicker">CONJUNTOS DE DATOS</span>
+                <h2>Otros datasets disponibles</h2>
+                <p>
+                    Se mostrarán aquí los conjuntos de datos complementarios que
+                    entregue el servidor, como registros por fuente, departamento
+                    o área protegida.
+                </p>
+            </div>
+        </section>
+
+        <section id="datasets-grid" class="datasets-grid">
+            <div class="loading-card">Buscando datasets complementarios...</div>
+        </section>
+
+        <section class="section-heading">
+            <div>
+                <span class="section-kicker">CONSULTA DETALLADA</span>
+                <h2>Registros mensuales</h2>
+                <p>Consulta los valores que forman parte de la serie temporal nacional.</p>
+            </div>
+        </section>
+
+        <article class="table-card">
+            <div class="table-top">
+                <div>
+                    <h3>Detalle de observaciones</h3>
+                    <p>Los valores ausentes se identifican como “Sin dato”.</p>
+                </div>
+                <span class="chart-label green-label">Datos históricos</span>
+            </div>
+
+            <div id="tabla-series" class="table-wrap">
+                <div class="empty">Cargando registros...</div>
+            </div>
+        </article>
+
+        <section class="methodology-panel">
+            <div class="methodology-icon">🧠</div>
+            <div>
+                <span class="section-kicker">FUNDAMENTO DEL ANÁLISIS</span>
+                <h3>¿Por qué utilizar series temporales?</h3>
+                <p>
+                    Una serie temporal organiza los datos de acuerdo con el momento
+                    en que fueron registrados. En EcoBol, la frecuencia mensual permite
+                    estudiar la evolución de las alertas ambientales, reconocer
+                    variaciones y preparar información para modelos de predicción.
+                </p>
+                <p>
+                    Antes de interpretar una variación, es importante revisar la
+                    disponibilidad de datos. Un periodo sin observaciones no demuestra
+                    que no hayan existido alertas: también puede reflejar falta de
+                    cobertura o información no disponible.
+                </p>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <b>🌿 EcoBol</b>
+            <span>Sistema de análisis y predicción ambiental de Bolivia.</span>
+            <span>Monitorear · Analizar · Proteger</span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="/eco-assets/js/comun.js"></script>
+<script src="/eco-assets/js/series.js"></script>
+</body>
+</html>

@@ -1,0 +1,402 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoBol | Centro de predicciones</title>
+
+    <link rel="stylesheet" href="/eco-assets/css/paginas.css">
+    <link rel="stylesheet" href="/eco-assets/css/predicciones.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="eco-page prediction-page">
+
+<div class="eco-layout">
+
+    <aside class="eco-sidebar">
+        <a class="eco-brand" href="/analitica">
+            <span class="eco-brand-icon">🌿</span>
+            <span>
+                <strong>EcoBol</strong>
+                <small>Inteligencia ambiental</small>
+            </span>
+        </a>
+
+        <div class="eco-nav-label">MENÚ PRINCIPAL</div>
+
+        <nav class="eco-nav">
+            <a href="/analitica"><span>▦</span> Resumen general</a>
+            <a href="/analitica/series"><span>⌁</span> Series temporales</a>
+            <a class="active" href="/analitica/predicciones"><span>◷</span> Predicciones</a>
+            <a href="/analitica/anomalias"><span>⌕</span> Detección de anomalías</a>
+            <a href="/analitica/sentimientos"><span>◉</span> Análisis de sentimientos</a>
+            <a href="/analitica/mapa"><span>⌖</span> Mapa de Bolivia</a>
+            <a href="/analitica/bitacora"><span>▤</span> Bitácora</a>
+        </nav>
+
+        <div class="eco-sidebar-bottom">
+            <div class="eco-sidebar-info">
+                <span>🌎</span>
+                <strong>Monitoreo ambiental</strong>
+                <small>Bolivia · Áreas protegidas</small>
+            </div>
+            <a href="/chatbot" class="eco-chat-link">✦ Abrir asistente EcoBol</a>
+        </div>
+    </aside>
+
+
+    <main class="eco-main">
+
+        <header class="eco-topbar">
+            <div>
+                <span class="eco-breadcrumb">EcoBol / Analítica / Predicciones</span>
+                <h1>Centro de predicciones</h1>
+                <p>Proyección temporal de alertas y superficie afectada en Bolivia</p>
+            </div>
+
+            <div class="eco-topbar-right">
+                <span class="eco-live"><i></i> Datos estadísticos</span>
+                <button class="eco-refresh" id="btnActualizar">↻ Actualizar datos</button>
+            </div>
+        </header>
+
+
+        <section class="prediction-hero">
+            <div class="prediction-hero-content">
+                <span class="section-kicker">ANÁLISIS PREDICTIVO · SERIES TEMPORALES</span>
+                <h2>Anticipar el comportamiento de las alertas ambientales</h2>
+                <p>
+                    Este módulo utiliza modelos de series temporales para estimar
+                    posibles valores futuros. Compara el comportamiento histórico
+                    con las proyecciones y muestra la incertidumbre asociada a cada
+                    estimación.
+                </p>
+
+                <div class="hero-tags">
+                    <span>ARIMA automático</span>
+                    <span>Horizonte: 6 meses</span>
+                    <span>Intervalos 80 % y 95 %</span>
+                </div>
+            </div>
+
+            <div class="prediction-hero-art">
+                <div class="hero-orbit orbit-one"></div>
+                <div class="hero-orbit orbit-two"></div>
+                <div class="hero-chart-symbol">↗</div>
+                <span class="hero-leaf leaf-one">🌿</span>
+                <span class="hero-leaf leaf-two">🍃</span>
+            </div>
+        </section>
+
+
+        <section class="prediction-status" id="estadoPrediccion">
+            <span class="status-dot"></span>
+            <span>Cargando resultados del modelo...</span>
+        </section>
+
+
+        <section class="prediction-kpis">
+
+            <article class="prediction-kpi kpi-green">
+                <div class="kpi-top">
+                    <span>Modelo utilizado</span>
+                    <span class="kpi-icon">⌁</span>
+                </div>
+                <strong id="kpiModelo">ARIMA</strong>
+                <small>Selección automática del modelo</small>
+            </article>
+
+            <article class="prediction-kpi kpi-blue">
+                <div class="kpi-top">
+                    <span>Horizonte predictivo</span>
+                    <span class="kpi-icon">◷</span>
+                </div>
+                <strong id="kpiHorizonte">6 meses</strong>
+                <small>Periodo proyectado por el modelo</small>
+            </article>
+
+            <article class="prediction-kpi kpi-orange">
+                <div class="kpi-top">
+                    <span>Alertas estimadas por mes</span>
+                    <span class="kpi-icon">⚑</span>
+                </div>
+                <strong id="kpiAlertas">—</strong>
+                <small>Estimación mensual promedio</small>
+            </article>
+
+            <article class="prediction-kpi kpi-purple">
+                <div class="kpi-top">
+                    <span>Superficie estimada</span>
+                    <span class="kpi-icon">▧</span>
+                </div>
+                <strong id="kpiSuperficie">—</strong>
+                <small>Hectáreas mensuales estimadas</small>
+            </article>
+
+        </section>
+
+
+        <section class="prediction-section-heading">
+            <div>
+                <span class="section-kicker">01 · COMPORTAMIENTO FUTURO</span>
+                <h2>Proyecciones de las series temporales</h2>
+                <p>Consulta la evolución histórica y los valores estimados para los próximos periodos.</p>
+            </div>
+            <span class="chart-period-label" id="periodoDatos">Periodo no disponible</span>
+        </section>
+
+
+        <section class="prediction-chart-grid">
+
+            <article class="prediction-panel panel-large">
+                <div class="panel-heading">
+                    <div>
+                        <span class="panel-index">GRÁFICO 01</span>
+                        <h3>Pronóstico de cantidad de alertas</h3>
+                        <p>Comportamiento histórico y proyección mensual.</p>
+                    </div>
+                    <span class="chart-badge badge-green">Alertas</span>
+                </div>
+
+                <div class="chart-legend-custom">
+                    <span><i class="legend-dot legend-history"></i> Histórico</span>
+                    <span><i class="legend-dot legend-forecast"></i> Pronóstico</span>
+                    <span><i class="legend-dot legend-interval"></i> Intervalo 80 %</span>
+                    <span><i class="legend-dot legend-wide"></i> Intervalo 95 %</span>
+                </div>
+
+                <div class="prediction-chart-wrap">
+                    <canvas id="graficoAlertas"></canvas>
+                </div>
+
+                <div class="chart-explanation">
+                    <strong>¿Cómo interpretar este gráfico?</strong>
+                    <p>
+                        La línea histórica representa las alertas registradas.
+                        La línea discontinua muestra la estimación del modelo.
+                        Las bandas representan rangos de incertidumbre: el intervalo
+                        del 80 % es más estrecho y el del 95 % es más amplio.
+                        No representan valores observados ni garantías de ocurrencia.
+                    </p>
+                </div>
+            </article>
+
+
+            <article class="prediction-panel panel-large">
+                <div class="panel-heading">
+                    <div>
+                        <span class="panel-index">GRÁFICO 02</span>
+                        <h3>Pronóstico de superficie afectada</h3>
+                        <p>Proyección de hectáreas asociadas a las alertas.</p>
+                    </div>
+                    <span class="chart-badge badge-blue">Superficie</span>
+                </div>
+
+                <div class="prediction-chart-wrap">
+                    <canvas id="graficoSuperficie"></canvas>
+                </div>
+
+                <div class="chart-explanation">
+                    <strong>¿Qué representa la superficie?</strong>
+                    <p>
+                        Expresa la extensión estimada en hectáreas. Permite estudiar
+                        si la dimensión territorial de las alertas podría aumentar
+                        o disminuir. La cantidad de alertas y la superficie no son
+                        equivalentes: muchas alertas pequeñas pueden representar
+                        menos hectáreas que unas pocas alertas extensas.
+                    </p>
+                </div>
+            </article>
+
+        </section>
+
+
+        <section class="prediction-section-heading">
+            <div>
+                <span class="section-kicker">02 · EVALUACIÓN DEL MODELO</span>
+                <h2>¿Qué tan confiables son las estimaciones?</h2>
+                <p>Las métricas permiten medir la diferencia entre las estimaciones y los valores observados durante la evaluación.</p>
+            </div>
+        </section>
+
+
+        <section class="prediction-chart-grid">
+
+            <article class="prediction-panel">
+                <div class="panel-heading">
+                    <div>
+                        <span class="panel-index">GRÁFICO 03</span>
+                        <h3>Comparación de errores</h3>
+                        <p>RMSE, MAE y MAPE para cada variable.</p>
+                    </div>
+                </div>
+
+                <div class="prediction-chart-wrap chart-medium">
+                    <canvas id="graficoErrores"></canvas>
+                </div>
+
+                <div class="chart-explanation">
+                    <strong>¿Qué significan las métricas?</strong>
+                    <p>
+                        RMSE penaliza más los errores grandes. MAE representa el
+                        error absoluto promedio. MAPE expresa el error porcentual
+                        medio. En general, valores menores indican mejor ajuste,
+                        aunque cada métrica tiene limitaciones.
+                    </p>
+                </div>
+            </article>
+
+
+            <article class="prediction-panel">
+                <div class="panel-heading">
+                    <div>
+                        <span class="panel-index">GRÁFICO 04</span>
+                        <h3>Amplitud de la incertidumbre</h3>
+                        <p>Comparación de los rangos de predicción del 80 % y 95 %.</p>
+                    </div>
+                </div>
+
+                <div class="prediction-chart-wrap chart-medium">
+                    <canvas id="graficoIncertidumbre"></canvas>
+                </div>
+
+                <div class="chart-explanation">
+                    <strong>¿Por qué existen dos intervalos?</strong>
+                    <p>
+                        El intervalo del 95 % es más amplio porque busca cubrir
+                        un rango mayor de resultados posibles. A medida que aumenta
+                        el horizonte temporal, la incertidumbre puede crecer.
+                    </p>
+                </div>
+            </article>
+
+        </section>
+
+
+        <section class="prediction-warning" id="advertenciaModelo">
+            <div class="warning-symbol">!</div>
+            <div>
+                <strong>Advertencia sobre la calidad predictiva</strong>
+                <p id="textoAdvertencia">
+                    Las predicciones deben interpretarse con precaución y no como
+                    valores confirmados.
+                </p>
+            </div>
+        </section>
+
+
+        <section class="prediction-section-heading">
+            <div>
+                <span class="section-kicker">03 · DETALLE DE LOS RESULTADOS</span>
+                <h2>Tabla de predicciones mensuales</h2>
+                <p>Consulta los valores estimados y sus límites inferior y superior.</p>
+            </div>
+        </section>
+
+
+        <section class="prediction-panel">
+            <div class="table-toolbar">
+                <div>
+                    <h3>Valores proyectados</h3>
+                    <p>Los datos corresponden al archivo de resultados generado por R.</p>
+                </div>
+
+                <select id="selectorTabla">
+                    <option value="alertas">Cantidad de alertas</option>
+                    <option value="superficie_ha">Superficie en hectáreas</option>
+                </select>
+            </div>
+
+            <div class="prediction-table-container">
+                <table class="prediction-table">
+                    <thead>
+                        <tr>
+                            <th>Periodo</th>
+                            <th>Estimación</th>
+                            <th>Límite inferior 80 %</th>
+                            <th>Límite superior 80 %</th>
+                            <th>Límite inferior 95 %</th>
+                            <th>Límite superior 95 %</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaPredicciones">
+                        <tr>
+                            <td colspan="6">Cargando resultados...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <section class="prediction-methodology">
+            <div class="methodology-title">
+                <span class="section-kicker">04 · FUNDAMENTO ESTADÍSTICO</span>
+                <h2>¿Cómo funciona el modelo ARIMA?</h2>
+                <p>
+                    ARIMA es una familia de modelos estadísticos utilizada para
+                    analizar y pronosticar datos ordenados en el tiempo.
+                </p>
+            </div>
+
+            <div class="methodology-grid">
+                <article>
+                    <span class="method-number">01</span>
+                    <h3>Autorregresión (AR)</h3>
+                    <p>
+                        Utiliza relaciones entre valores actuales y observaciones
+                        anteriores de la serie temporal.
+                    </p>
+                </article>
+
+                <article>
+                    <span class="method-number">02</span>
+                    <h3>Integración (I)</h3>
+                    <p>
+                        Aplica diferenciación para trabajar con series cuyo
+                        comportamiento necesita estabilizarse.
+                    </p>
+                </article>
+
+                <article>
+                    <span class="method-number">03</span>
+                    <h3>Media móvil (MA)</h3>
+                    <p>
+                        Incorpora información de errores pasados para modelar
+                        el comportamiento temporal.
+                    </p>
+                </article>
+            </div>
+
+            <div class="methodology-note">
+                <strong>Importante para la interpretación ambiental</strong>
+                <p>
+                    ARIMA identifica patrones estadísticos en los datos históricos.
+                    No identifica por sí solo las causas de las alertas ni demuestra
+                    que una proyección vaya a ocurrir. Para mejorar los resultados
+                    se requiere evaluar la calidad de los datos, comparar modelos
+                    y validar los pronósticos con observaciones posteriores.
+                </p>
+            </div>
+        </section>
+
+
+        <footer class="eco-footer">
+            <span>EcoBol · Sistema de análisis ambiental de Bolivia</span>
+            <span id="fechaGeneracion">Fecha de generación no disponible</span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/eco-assets/js/comun.js"></script>
+<script src="/eco-assets/js/predicciones.js"></script>
+
+</body>
+</html>
